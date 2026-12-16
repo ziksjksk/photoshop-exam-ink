@@ -1,13 +1,13 @@
 # Photoshop Exam Ink
 
-Photoshop Exam Ink 是一款手写答卷技能，可供支持 Agent Skills 的 AI 智能体使用。AI 根据题面规划解题步骤和笔迹，Photoshop 用画笔逐笔回放。草稿、辅助图和正式答案分层保存，方便在 PSD 中修改。
+Photoshop Exam Ink 是一款手写答卷技能，可供支持 Agent Skills 的 AI 智能体使用。AI 根据题面规划解题步骤和笔迹，默认生成完整逐笔作答视频，并支持 Photoshop 画笔回放。草稿、辅助图和正式答案分层保存，方便在 PSD 中修改。
 
 ## 让 AI 安装
 
 将下面这段话复制到能操作本机文件和终端的 AI 智能体会话中。
 
 ```text
-请帮我安装这个技能，优先用本机已有的 Python 和依赖，缺什么再补什么。
+请帮我安装这个技能，优先复用本机 Python，补齐依赖后用内置样卷验证视频能否生成。
 https://github.com/ziksjksk/photoshop-exam-ink
 ```
 
@@ -26,7 +26,9 @@ https://github.com/ziksjksk/photoshop-exam-ink
 
 可在指令中指定署名或要求留空。未指定时，技能会优先采用当前会话能确认的模型名，无法确认时会先询问。
 
-如需视频，请在指令中注明。录屏需要单独执行，生成的 `replay.jsx` 用于 Photoshop 画笔回放。
+默认交付 **1080p 无声 MP4、带草稿的试卷 PDF、答题卡 PDF、分页分层 PSD 和回放工程**。仅需部分文件时直接说明。默认视频使用离线模拟界面，制作时不要求 Photoshop。Windows 真窗口录屏需单独指定并实际操作 Photoshop。
+
+智能体负责读题、解题和规划每页笔迹，渲染器按时间表制作视频。离线渲染不需要原始示例视频或专用显卡。[制作流程和参数](scripts/video-style.md)
 
 ## 手动安装
 
