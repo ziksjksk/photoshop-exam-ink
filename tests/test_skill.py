@@ -78,4 +78,4 @@ class TestSkill(unittest.TestCase):
                 install.prepare(check_only=True)
             run.assert_not_called()
             install.prepare()
-            run.assert_called_once_with([sys.executable, "-m", "pip", "install", "Pillow>=10.1", "numpy>=1.26"], check=True)
+            run.assert_called_once_with([sys.executable, "-m", "pip", "install", "Pillow>=11.2.1", "numpy>=1.26"], check=True)
