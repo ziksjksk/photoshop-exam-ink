@@ -28,10 +28,12 @@ def photoshop():
 def main():
     ok = sys.version_info >= (3, 10)
     print("Python", sys.version.split()[0])
-    for name in ("PIL", "numpy", "cv2", "skimage"):
+    for name in ("PIL", "numpy", "cv2", "skimage", "av", "psd_tools", "pypdf", "pypdfium2"):
         try:
             mod = importlib.import_module(name)
-            print(name, mod.__version__)
+            print(name, getattr(mod,"__version__","OK"))
+            if name=="av":
+                mod.codec.Codec("libx264","w")
         except Exception as exc:
             print(name, exc)
             ok = False
