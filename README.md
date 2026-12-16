@@ -7,15 +7,8 @@ Photoshop Exam Ink 是一款手写答卷技能，可供支持 Agent Skills 的 A
 将下面这段话复制到能操作本机文件和终端的 AI 智能体会话中。
 
 ```text
-请帮我安装 Photoshop Exam Ink。
-仓库地址 https://github.com/ziksjksk/photoshop-exam-ink
-
-下载仓库，阅读 README.md 并检查 install.py。
-先确认技能安装位置，优先使用本机已有的 Python 和依赖。只补齐缺失或版本不足的包，不主动创建虚拟环境。
-如果是 Codex，运行 python install.py codex。如果是 Claude Code，运行 python install.py claude。
-其他智能体请按自身的技能加载方式安装本仓库的 SKILL.md 和配套目录，并执行 python install.py --repair 检查和补齐当前 Python 的依赖。
-如果无法确认客户端，先问我。发现同名技能时保留原有文件，不直接覆盖。
-安装后检查 Python 依赖、中文字体和 Photoshop，告诉我安装位置、检测结果和调用方法。
+请帮我安装这个技能，优先用本机已有的 Python 和依赖，缺什么再补什么。
+https://github.com/ziksjksk/photoshop-exam-ink
 ```
 
 需要 Python 3.10 或更高版本，推荐 3.12。默认复用运行安装命令的 Python（包括已激活的虚拟环境）。依赖齐全时跳过 pip，缺包或版本不足时才调用 pip，可能需要联网并调整相关依赖。画笔回放需要支持 JSX 的桌面版 Photoshop。
