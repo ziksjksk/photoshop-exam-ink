@@ -2,11 +2,7 @@
 
 **用 Photoshop 画笔逐笔写出解题过程。** 草稿、辅助图和正式答案各自分层，方便回放、修改和另存为 PSD。
 
-[安装](#安装) · [8 秒演示](assets/demo.mp4) · [版本记录](CHANGELOG.md) · [MIT 许可](LICENSE)
-
-![原创练习示例，绘制绝对值函数](assets/preview.png)
-
-预览和 MP4 由同一组轨迹离线绘制。想在 Photoshop 中看实际效果，可运行下面的五笔示例。项目面向模拟考试和教学演示，不包含真题、参考答案、字体或 Photoshop。
+[安装](#安装) · [示例](#先试一题) · [版本记录](CHANGELOG.md) · [MIT 许可](LICENSE)
 
 ## 安装
 
@@ -40,6 +36,8 @@ cd photoshop-exam-ink
 > /photoshop-exam-ink 先检测本机环境，用示例生成分层画笔回放，确认可以运行后再处理试卷。
 
 ## 先试一题
+
+[查看效果图](assets/preview.png) · [观看离线演示](assets/demo.mp4)
 
 ~~~powershell
 .\.venv\Scripts\python.exe scripts/doctor.py
