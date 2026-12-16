@@ -3,9 +3,11 @@ import functools,math,os
 import numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
 from skimage.morphology import skeletonize
+def ink_font():
+ return ImageFont.truetype(os.getenv('EXAM_INK_FONT') or os.path.join(os.environ.get('WINDIR','C:/Windows'),'Fonts','simkai.ttf'),128)
 @functools.lru_cache(1500)
 def glyph(ch):
- font=ImageFont.truetype(os.getenv('EXAM_INK_FONT') or os.path.join(os.environ.get('WINDIR','C:/Windows'),'Fonts','simkai.ttf'),128)
+ font=ink_font()
  a=Image.new('L',(168,168));ImageDraw.Draw(a).text((12,4),ch,font=font,fill=255)
  if not a.getbbox():raise ValueError('missing glyph '+ch)
  m=np.asarray(a.crop(a.getbbox()))>110

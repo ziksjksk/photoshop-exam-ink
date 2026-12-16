@@ -30,6 +30,18 @@ python -m venv .venv
 
 [SKILL.md](SKILL.md) 规定了核题、独立作答、复查、规范书写及分项验收的流程。解题、笔迹规划和录屏由使用者或代理完成。Python 构建器读取已经规划好的轨迹，不能单独把 PDF 自动变成解题视频。
 
+## 姓名栏写什么？
+
+用户指定的名字、昵称或留空要求优先。未指定时，Skill 优先采用当前会话明确提供的模型名。如果无法确认，会在作答前询问一次。无人应答时留空。模型识别由对话环境负责，独立 Python 脚本只使用传入的名字。
+
+~~~powershell
+# 将 My Model 2.1 换成实际署名，坐标按底图调整
+python scripts/astra.py demo 1 100 20 240 20 --name "My Model 2.1"
+python scripts/build.py demo
+~~~
+
+署名需要完整依赖和可用字体。带矩形时必须传入名字，会替换原有“姓名”图层笔迹。只运行 python scripts/astra.py demo 1 会更新画笔并保留已有笔迹。旧版调用者请补上 --name 参数。
+
 ## 自定义一页
 
 在独立目录中放置 RGB 底图 sheet.png 及 UTF-8 格式的 ink.json。坐标原点在左上角，单位为底图像素。数组按书写时间排序，每笔由图层名和至少两个点组成。
@@ -48,7 +60,7 @@ python -m venv .venv
 | [demo.py](scripts/demo.py) | 生成一张原创练习底图和最小回放 |
 | [build.py](scripts/build.py) | 检查坐标和笔刷参数，生成 JSX |
 | [regular.py](scripts/regular.py) | hanzi 提取汉字中心线，guard 检查笔迹是否越过指定矩形 |
-| [astra.py](scripts/astra.py) | 可选演示署名及深蓝画笔参数，运行前备份 ink.json 与 pen.json |
+| [astra.py](scripts/astra.py) | 自定义署名及深蓝画笔参数，运行前备份 ink.json 与 pen.json |
 
 汉字功能默认读取 Windows 的 simkai.ttf，也可将环境变量 EXAM_INK_FONT 指向本地有权使用的中文字体。中心线提取无法保证真实笔顺。每道题的可写区域需单独指定，边界检测无法自动识别题号或印刷文字。
 
