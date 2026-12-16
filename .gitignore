@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+demo/
+*.psd
+*.psb
+*.mp4
+*.pdf
+*.png
+*.jsx
+ink.json
+pen.json
