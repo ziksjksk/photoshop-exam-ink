@@ -4,9 +4,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
+import install
 from astra import profile, signature
 from regular import guard
 
@@ -54,3 +57,25 @@ class TestSkill(unittest.TestCase):
             self.assertEqual((folder/"SKILL.md").read_bytes(), (ROOT/"SKILL.md").read_bytes())
             self.assertTrue((folder/"scripts/build.py").exists())
         self.run_script("install.py", *args, success=False)
+
+    def test_default_uses_running_python(self):
+        self.run_script("install.py", "codex", "--project", self.base)
+        path = self.base/".agents/skills/photoshop-exam-ink/python-path.txt"
+        self.assertTrue(Path(path.read_text("utf8")).samefile(sys.executable))
+
+    def test_no_pip_when_ready(self):
+        with patch.object(install.metadata, "version", return_value="99.0"), patch.object(install.subprocess, "run") as run:
+            install.prepare()
+            run.assert_not_called()
+
+    def test_only_missing_and_old(self):
+        def version(name):
+            if name in ("Pillow", "opencv-python-headless"):
+                raise install.metadata.PackageNotFoundError(name)
+            return "1.1" if name == "numpy" else "99.1"
+        with patch.object(install.metadata, "version", side_effect=version), patch.object(install.subprocess, "run") as run:
+            with self.assertRaises(SystemExit):
+                install.prepare(check_only=True)
+            run.assert_not_called()
+            install.prepare()
+            run.assert_called_once_with([sys.executable, "-m", "pip", "install", "Pillow>=10.1", "numpy>=1.26"], check=True)
