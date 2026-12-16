@@ -4,6 +4,6 @@ interface:
   icon_small: "./assets/icon.png"
   icon_large: "./assets/icon.svg"
   brand_color: "#143973"
-  default_prompt: "使用 $photoshop-exam-ink，根据无答案题面和空白答题卡，先制作一题含必要草稿与辅助图的分层手写回放。"
+  default_prompt: "使用 $photoshop-exam-ink，根据无答案题面和空白答题卡，完成整卷独立作答并交付完整视频、试卷与答题卡 PDF、分层 PSD 和回放工程。"
 policy:
   allow_implicit_invocation: true
