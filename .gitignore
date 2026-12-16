@@ -11,3 +11,9 @@ demo/
 *.jsx
 ink.json
 pen.json
+
+.testing/
+python-path.txt
+!assets/icon.png
+!assets/preview.png
+!assets/demo.mp4

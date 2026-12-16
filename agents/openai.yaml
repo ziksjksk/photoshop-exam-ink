@@ -1,0 +1,9 @@
+interface:
+  display_name: "Photoshop Exam Ink · 手写答卷"
+  short_description: "用 Photoshop 画笔逐笔演示解题，分层保留草稿、图形与正式答卷"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#143973"
+  default_prompt: "使用 $photoshop-exam-ink，根据无答案题面和空白答题卡，先制作一题含必要草稿与辅助图的分层手写回放。"
+policy:
+  allow_implicit_invocation: true
